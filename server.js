@@ -293,7 +293,7 @@ async function listScenarios() {
 
 async function handleApi(req, res, requestUrl) {
   if (requestUrl.pathname === '/health' && req.method === 'GET') {
-    return sendJson(res, 200, { status: 'ok', service: 'cloudwise', commit: process.env.COMMIT_SHA || process.env.RENDER_GIT_COMMIT || 'local', database: usingSupabase ? 'supabase' : 'local-demo' });
+    return sendJson(res, 200, { status: 'ok', service: 'cloudwise', roll_no: process.env.ROLL_NO || 'ending-16', problem: 2, commit: process.env.COMMIT_SHA || process.env.RENDER_GIT_COMMIT || 'local', database: usingSupabase ? 'supabase' : 'local-demo' });
   }
   if (requestUrl.pathname === '/api/config' && req.method === 'GET') {
     return sendJson(res, 200, { variant: '16', templates: Object.keys(TEMPLATES), parameters: { targetUtilization: TARGET_UTILIZATION, minimumInstances: MIN_INSTANCES, scaleUpDelayHours: SCALE_UP_DELAY_HOURS, monthHours: MONTH_HOURS }, rateCard: RATES, database: usingSupabase ? 'supabase' : 'local-demo' });

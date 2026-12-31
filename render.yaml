@@ -11,3 +11,5 @@ services:
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false
+      - key: ROLL_NO
+        sync: false

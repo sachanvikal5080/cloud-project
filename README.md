@@ -79,7 +79,7 @@ Or use `npm start` in a shell where npm scripts are enabled (`npm.cmd start` in 
 
 1. Create a free Supabase project without entering payment details.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
-3. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from the project settings in the backend host's environment variables. The current secret key is sent in the `apikey` header only. A legacy project may instead use `SUPABASE_SERVICE_ROLE_KEY`. Never commit either key or place it in frontend/browser settings.
+3. Set `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, and `ROLL_NO` in the backend host's environment variables. The health endpoint needs the full roll number. The current secret key is sent in the `apikey` header only. A legacy project may instead use `SUPABASE_SERVICE_ROLE_KEY`. Never commit either key or place it in frontend/browser settings.
 4. For local persistent saves, copy `.env.example` to a local environment setup of your choice and set the values. Do not commit a populated environment file. Without these variables, local demo mode uses memory only.
 
 ### Deploy the backend and frontend together
