@@ -36,7 +36,8 @@ const TEMPLATES = {
 
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json; charset=utf-8', '.ico': 'image/x-icon' };
 const localScenarios = new Map();
-const usingSupabase = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const supabaseSecret = () => process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+const usingSupabase = Boolean(process.env.SUPABASE_URL && supabaseSecret());
 
 function sendJson(res, status, data) {
   res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
@@ -246,11 +247,13 @@ function recommend(workload) {
 
 async function supabaseRequest(endpoint, options = {}) {
   const base = process.env.SUPABASE_URL.replace(/\/$/, '');
+  const key = supabaseSecret();
+  const authHeaders = key && key.startsWith('eyJ') ? { authorization: `Bearer ${key}` } : {};
   const response = await fetch(`${base}/rest/v1/${endpoint}`, {
     ...options,
     headers: {
-      apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
-      authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: key,
+      ...authHeaders,
       'content-type': 'application/json',
       ...(options.headers || {})
     }

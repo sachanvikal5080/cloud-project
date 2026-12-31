@@ -44,7 +44,7 @@ The supplied College ERP and Food Delivery templates are explicit 24-value reque
 
 - **Frontend:** Static HTML, CSS, and browser JavaScript served by the Node.js app. It runs in the student's/evaluator's browser and renders the advisor, cost breakdowns, charts, and scenario comparison.
 - **Backend:** Node.js HTTP server and REST API. The deployment target is a free Render web service, which is PaaS. It serves the frontend, calculates recommendations and estimates, and answers `/health`.
-- **Database:** Supabase Postgres free project, used as a managed PaaS/DBaaS for saved scenarios. The server accesses Supabase's REST API with a server-only service role key. The browser never receives this key.
+- **Database:** Supabase Postgres free project, used as a managed PaaS/DBaaS for saved scenarios. The server accesses Supabase's REST API with a server-only secret key. The browser never receives this key. A legacy `service_role` key is also accepted if a project only has that key.
 - **Object storage:** Not needed for this problem.
 - **Service model of the app:** CloudWise is delivered as a web application (SaaS to its users); the hosted Node.js runtime is PaaS.
 - **Deployment model:** Public cloud for the demonstration app. A workload marked “data must stay on campus” is recommended hybrid when it has traffic, or private when its traffic is zero.
@@ -79,12 +79,12 @@ Or use `npm start` in a shell where npm scripts are enabled (`npm.cmd start` in 
 
 1. Create a free Supabase project without entering payment details.
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor.
-3. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from the project settings in the backend host's environment variables. Never commit the key or place it in frontend/browser settings.
+3. Set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from the project settings in the backend host's environment variables. The current secret key is sent in the `apikey` header only. A legacy project may instead use `SUPABASE_SERVICE_ROLE_KEY`. Never commit either key or place it in frontend/browser settings.
 4. For local persistent saves, copy `.env.example` to a local environment setup of your choice and set the values. Do not commit a populated environment file. Without these variables, local demo mode uses memory only.
 
 ### Deploy the backend and frontend together
 
-The Node server serves both layers, so the same origin can be deployed as a Render web service. [`render.yaml`](render.yaml) selects Render's free web-service plan, uses `npm start`, checks `/health`, and asks for the Supabase secrets as dashboard environment variables. Verify current free-tier limits in the platform dashboard before deploying. Keep the app live for the required evaluation window and do not redeploy after the applicable submission deadline.
+The Node server serves both layers, so the same origin can be deployed as a Render web service. [`render.yaml`](render.yaml) selects Render's free web-service plan, uses `npm start`, checks `/health`, and asks for the Supabase secret as a dashboard environment variable. Render's free service can sleep after 15 minutes idle, takes about a minute to wake, and has an ephemeral filesystem. The saved scenarios therefore live in Supabase. Verify the current free-tier limits in the platform dashboard, and never add a payment method. Keep the app available for the required evaluation window and do not redeploy after the applicable submission deadline.
 
 ### REST endpoints
 
@@ -153,4 +153,4 @@ Complete the official declaration yourself. State that you reviewed and can expl
 
 ## Timeline note
 
-The supplied brief lists the submission deadline as Sunday, 20 December 2026 at 10:00 AM, with evaluation through 27 December 2026. This workspace is dated 31 December 2026. The project can be used for learning or a later demonstration, but a commit made now cannot satisfy the brief's original in-window commit and submission timing.
+The organizer has shifted the submission deadline to 1 January 2027. The exact cutoff time and any revised evaluation dates still need to be confirmed from the official notice. The first CloudWise commit is already on this repository's `main` branch; do not push or redeploy after the revised cutoff.
