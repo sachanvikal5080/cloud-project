@@ -141,7 +141,7 @@ Returns the normalized workload, recommendation and reason, chosen IaaS tier, al
 
 - **Live demo:** `[add deployed frontend URL]`
 - **Backend health:** `[add deployed URL]/health`
-- **Public GitHub repository:** `[add your repository URL]`
+- **Public GitHub repository:** https://github.com/sachanvikal5080/cloud-project
 - **Demo video (2–3 minutes):** `[add unlisted video URL]`
 - **Recording guide:** [`docs/demo-script.md`](docs/demo-script.md)
 - **Test login:** Not required; this demo has no authentication.
